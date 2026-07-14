@@ -29,7 +29,7 @@ export function ModuleList({
         Course Modules ({modules.length})
       </h3>
       {sorted.map((mod, index) => {
-        const isCompleted = completedModuleIds.includes(mod.id);
+        const isCompleted = completedModuleIds.includes(mod.id) || mod.isCompleted === true;
         const isCurrent = mod.id === currentModuleId;
         const isAccessible = isCompleted || isCurrent || index === 0 || completedModuleIds.includes(sorted[index - 1]?.id);
 

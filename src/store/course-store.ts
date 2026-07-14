@@ -40,7 +40,23 @@ export const useCourseStore = create<CourseState>()((set, get) => ({
           ? Math.round((completedCount / totalModules) * 100)
           : 0;
 
+      // Also update the enrollment's completedModules array so the ModuleList
+      // component reflects the change immediately without a page reload.
+      const updatedEnrollments = state.enrollments.map((e) =>
+        e.courseId === courseId && !e.completedModules.includes(moduleId)
+          ? {
+              ...e,
+              completedModules: [...e.completedModules, moduleId],
+              progress: Math.round(
+                ((e.completedModules.length + 1) / totalModules) * 100
+              ),
+              lastAccessedAt: new Date().toISOString(),
+            }
+          : e
+      );
+
       return {
+        enrollments: updatedEnrollments,
         progress: {
           ...state.progress,
           [courseId]: {
